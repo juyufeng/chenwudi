@@ -22,14 +22,14 @@
       let result: boolean = false;
       if ($isMac) {
         result = await confirm(
-          `${$selectedResult.path}\n\n此${fileOrFolder === "folder" ? "文件夹及其内容" : "文件"}将不再出现在 Buzee 的搜索结果中。您可以随时在设置中更改此选项。`, {
-            title: `您确定要让 Buzee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}吗？`,
+          `${$selectedResult.path}\n\n此${fileOrFolder === "folder" ? "文件夹及其内容" : "文件"}将不再出现在 PromptBee 的搜索结果中。您可以随时在设置中更改此选项。`, {
+            title: `您确定要让 PromptBee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}吗？`,
             okLabel: '是',
             cancelLabel: '否'
         });
       } else {
         result = await confirm(
-          `您确定要让 Buzee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}吗？\n\n${$selectedResult.path}\n\n此${fileOrFolder === "folder" ? "文件夹及其内容" : "文件"}将不再出现在 Buzee 的搜索结果中。您可以随时在设置中更改此选项。`, {
+          `您确定要让 PromptBee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}吗？\n\n${$selectedResult.path}\n\n此${fileOrFolder === "folder" ? "文件夹及其内容" : "文件"}将不再出现在 PromptBee 的搜索结果中。您可以随时在设置中更改此选项。`, {
             title: `忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}？`,
             okLabel: '是',
             cancelLabel: '否'
@@ -62,14 +62,14 @@
       let result: boolean = false;
       if ($isMac) {
         result = await confirm(
-          `${parentFolder}\n\n此文件夹的内容将不再出现在 Buzee 的搜索结果中。您可以随时在设置中更改此选项。`, {
-            title: `您确定要让 Buzee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}的父文件夹吗？`,
+          `${parentFolder}\n\n此文件夹的内容将不再出现在 PromptBee 的搜索结果中。您可以随时在设置中更改此选项。`, {
+            title: `您确定要让 PromptBee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}的父文件夹吗？`,
             okLabel: '是',
             cancelLabel: '否'
         });
       } else {
         result = await confirm(
-          `您确定要让 Buzee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}的父文件夹吗？\n\n${parentFolder}\n\n此文件夹的内容将不再出现在 Buzee 的搜索结果中。您可以随时在设置中更改此选项。`, {
+          `您确定要让 PromptBee 忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}的父文件夹吗？\n\n${parentFolder}\n\n此文件夹的内容将不再出现在 PromptBee 的搜索结果中。您可以随时在设置中更改此选项。`, {
             title: `忽略此${fileOrFolder === "folder" ? "文件夹" : "文件"}的父文件夹？`,
             okLabel: '是',
             cancelLabel: '否'
@@ -102,14 +102,14 @@
       let result: boolean = false;
       if ($isMac) {
         result = await confirm(
-          `${parentFolder}\n\n${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本将不再被 Buzee 扫描。您可以随时在设置中更改此选项。`, {
-            title: `您确定要让 Buzee 忽略${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本吗？`,
+          `${parentFolder}\n\n${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本将不再被 PromptBee 扫描。您可以随时在设置中更改此选项。`, {
+            title: `您确定要让 PromptBee 忽略${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本吗？`,
             okLabel: '是',
             cancelLabel: '否'
         });
       } else {
         result = await confirm(
-          `您确定要让 Buzee 忽略${fileOrFolder === 'folder' ? "此文件夹中所有文件" : "此文件"}的文本吗？\n\n${parentFolder}\n\n${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本将不再被 Buzee 扫描。您可以随时在设置中更改此选项。`, {
+          `您确定要让 PromptBee 忽略${fileOrFolder === 'folder' ? "此文件夹中所有文件" : "此文件"}的文本吗？\n\n${parentFolder}\n\n${fileOrFolder === "folder" ? "此文件夹中所有文件" : "此文件"}的文本将不再被 PromptBee 扫描。您可以随时在设置中更改此选项。`, {
             title: `忽略文本？`,
             okLabel: '是',
             cancelLabel: '否'

@@ -24,8 +24,8 @@
 	<div class="flex items-center border-b px-4 h-[60px] min-h-[60px] lg:px-6">
 		<a href="/" class="flex items-center gap-2 font-semibold">
 			<!-- <Rocket class="h-6 w-6" /> -->
-			<img id="buzee-logo-img" class="h-6 w-6" src="/Buzee Logo.png" alt="No Results" />
-			<span class="">Buzee</span>
+			<img id="buzee-logo-img" class="h-6 w-6" src="/PromptBee Logo.png" alt="No Results" />
+			<span class="">PromptBee</span>
 		</a>
 		<!-- <Button href="/settings" variant="outline" size="icon" 
 			class={`ml-auto h-8 w-8 ${$pagePath === '/settings' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
@@ -140,7 +140,7 @@
 	<Separator />
   
 	<div class="mt-auto flex flex-col p-4 text-center space-y-1">
-    <p class="text-sm" id="app-version">Buzee v0.2.0</p>
+    <p class="text-sm" id="app-version">PromptBee v0.2.0</p>
     <Button id="bmac-btn" class="animate__headShake" variant="outlinePurple" on:click={() => openInBrowser('bmac')}>
       <Coffee id="bmac-btn-coffee-icon" class="mr-2 h-4 w-4" />
       请我喝咖啡

@@ -1,8 +1,8 @@
 # Logbook
 Note: Adding both textra and winocr binaries as sidecar does not build. Need to provide only textra on Mac and only winocr, poppler and sqlite3.dll on Windows.
 
-## Phase Two - Buzee in Browser (BiB)
-Save anything from your browser in Buzee. Gmail, Notion, YouTube, Twitter, Reddit, Hacker News, etc. Buzee will index the text and metadata of the page and make it searchable. If you want to archive it, Buzee will also save the full page HTML.
+## Phase Two - PromptBee in Browser (BiB)
+Save anything from your browser in PromptBee. Gmail, Notion, YouTube, Twitter, Reddit, Hacker News, etc. PromptBee will index the text and metadata of the page and make it searchable. If you want to archive it, PromptBee will also save the full page HTML.
 - On Gmail: Run `innerText` on the `AO` class element. Extract subject, sender, date, body, attachments similarly. Remove all unnecessary text like 'Reply', 'Forward' etc. For emails with images in them, look for an image with `tabindex` defined and extract the `src` attribute. (`$$(".AO img").forEach((el) => {if (el.getAttribute('tabindex')) console.log(el)})`)
 - On Notion: Run `innerText` on the `layout` class. For toggled elements, search for `triangle` class (which yields svg elements) and click the parent element to expand the content (recursively). Remove all unnecessary text like 'Share', 'Export', 'Duplicate' etc.
 - On YouTube: Run `innerText` on `#title h1` for video title, `#upload-info #channel-name a` for channel name, `description-inner` for description, and `ytd-transcript-renderer #content` for transcript.

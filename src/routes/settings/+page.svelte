@@ -304,7 +304,7 @@
 
 <div class="flex flex-col" in:fade={{ delay: 0, duration: 500 }}>
   <h3 class="text-lg font-semibold leading-none tracking-tight">设置</h3>
-  <p class="text-sm text-muted-foreground">调整设置，让 Buzee 更适合您</p>
+  <p class="text-sm text-muted-foreground">调整设置，让 PromptBee 更适合您</p>
 </div>
 <div class="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed shadow-sm p-4">
 	<table class="w-4/5 md:w-3/5 table table-bordered my-2">
@@ -323,7 +323,7 @@
 			</td>
 			<td class="">
 				<PopoverIcon
-					title="默认情况下，Buzee 会扫描您的整个系统。您可以在此处添加来自外部驱动器或网络驱动器的文件。"
+					title="默认情况下，PromptBee 会扫描您的整个系统。您可以在此处添加来自外部驱动器或网络驱动器的文件。"
 				/>
 			</td>
 		</tr>
@@ -485,7 +485,7 @@
 			<td class="py-2 skip-hover">
 				允许自动后台扫描
 				<div class="flex items-center small-explanation gap-1">
-					<div>允许 Buzee 自动扫描您的文件（每小时两次）</div>
+					<div>允许 PromptBee 自动扫描您的文件（每小时两次）</div>
 				</div>
 			</td>
 			<td>
@@ -527,11 +527,11 @@
 			<td class="py-2 skip-hover">
 				运行在手动设置模式
 				<div class="flex items-center small-explanation gap-1">
-					<div>在手动模式下，Buzee 只会同步您自己添加的文件和文件夹。</div>
+					<div>在手动模式下，PromptBee 只会同步您自己添加的文件和文件夹。</div>
 				</div>
 			</td>
 			<td>
-				<PopoverIcon title="禁用此设置将使 Buzee 自动扫描整个系统"/>
+				<PopoverIcon title="禁用此设置将使 PromptBee 自动扫描整个系统"/>
 			</td>
 		</tr>
 		<tr class="hover:text-red-500">
@@ -554,7 +554,7 @@
 						{:else}
 							<p class="mb-0">
 							如果搜索结果质量不佳，清除索引然后重建可能会有帮助。<br/><br/>
-							或者，您可以清除索引，关闭扫描文件文本设置，仅使用 Buzee 搜索文件元数据。
+							或者，您可以清除索引，关闭扫描文件文本设置，仅使用 PromptBee 搜索文件元数据。
 						</p>
 						{/if}
 						<Dialog.Footer>

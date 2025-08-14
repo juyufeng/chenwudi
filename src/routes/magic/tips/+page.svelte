@@ -11,7 +11,7 @@
 
 <div class="flex flex-col" in:fade={{ delay: 0, duration: 500 }}>
   <h3 class="text-lg font-semibold leading-none tracking-tight">技巧与快捷键</h3>
-  <p class="text-sm text-muted-foreground">学习如何充分利用 Buzee</p>
+  <p class="text-sm text-muted-foreground">学习如何充分利用 PromptBee</p>
 </div>
 <div class="p-4 w-full items-center justify-center rounded-lg border border-dashed shadow-sm text-sm">
   <h5>键盘快捷键</h5>
@@ -26,9 +26,9 @@
     <li>使用 <code>↑ ↓</code> 方向键在搜索结果间移动</li>
   </ul>
 
-  <h5>保持 Buzee 更新</h5>
-  <p>Buzee 会自动扫描您计算机上的数据。您可以随时点击顶部的 <code><i class="bi bi-arrow-repeat"></i></code> 按钮手动运行扫描。</p>
-  <p>默认情况下，Buzee 扫描您的文档、下载和桌面文件夹中的文件。您可以在<a href="/settings" class="purple">设置</a>中使用 <code>添加文档</code> 选项添加更多文档供 Buzee 搜索。</p>
+  <h5>保持 PromptBee 更新</h5>
+  <p>PromptBee 会自动扫描您计算机上的数据。您可以随时点击顶部的 <code><i class="bi bi-arrow-repeat"></i></code> 按钮手动运行扫描。</p>
+  <p>默认情况下，PromptBee 扫描您的文档、下载和桌面文件夹中的文件。您可以在<a href="/settings" class="purple">设置</a>中使用 <code>添加文档</code> 选项添加更多文档供 PromptBee 搜索。</p>
   <p>通过在设置中将特定文件或完整文件夹添加到 <code>忽略列表</code> 来忽略它们。您也可以右键点击搜索结果来忽略它。</p>
 
   <h5>包含/排除搜索</h5>

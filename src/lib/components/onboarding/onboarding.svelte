@@ -39,10 +39,10 @@
   {#if !showPermissions}
     <div in:fly={{ y: 20 }} class="">
       <div class="text-center my-10">
-        <img src="Buzee Logo.png" alt="Buzee Logo" width="96" height="96"/>
+        <img src="PromptBee Logo.png" alt="PromptBee Logo" width="96" height="96"/>
       </div>
-      <h1>欢迎使用 Buzee！</h1>
-      <p>Buzee 帮助您轻松找到文档</p>
+      <h1>欢迎使用 PromptBee！</h1>
+      <p>PromptBee 帮助您轻松找到文档</p>
 
       <div class="text-center my-10">
         <ConfettiButton label="开始使用！" handleClick={() => showPermissions = true} />
@@ -52,7 +52,7 @@
     <Permissions />
   {/if}
   <div id="processing-complete" class={`mt-5 text-center small ${processingDone ? 'faded' : 'hidden'} `} in:fade={{ delay: 200, duration: 1000 }}>
-    <p class="my-5">Buzee 已准备就绪 💪</p>
+    <p class="my-5">PromptBee 已准备就绪 💪</p>
     <button type="button" class="btn py-1 px-2 leading-tight text-xs my-2 text-dark border-2 border-dark rounded border-hover-purple" on:click={() => gotoSearch()}>
       开始搜索！
     </button>

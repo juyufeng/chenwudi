@@ -34,7 +34,7 @@
 			</Button>
 		</div>
 		<Separator class="my-2" />
-		<iframe data-tally-src="https://tally.so/r/3E0dAo?transparentBackground=1" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" title="Buzee Roadmap Survey"></iframe>
+		<iframe data-tally-src="https://tally.so/r/3E0dAo?transparentBackground=1" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0" title="PromptBee Roadmap Survey"></iframe>
 		<script async src="https://tally.so/widgets/embed.js"></script>
 	{:else}
 		<div class="w-full h-full flex justify-center items-center" in:fade={{ delay: 500 }}>

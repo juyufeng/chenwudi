@@ -20,10 +20,10 @@
       <div class="page-icon">
         <i class="bi bi-heartbreak-fill"></i>
       </div>
-      <h3>Uninstall Buzee</h3>
+      <h3>Uninstall PromptBee</h3>
       <p>We are sad to see you go.</p>
     </div>
-    <p>Here's how you can completely remove Buzee from your computer.</p>
+    <p>Here's how you can completely remove PromptBee from your computer.</p>
     <ol>
       <!-- svelte-ignore a11y-invalid-attribute -->
       <li><a href="#" tabindex=0 role="button" on:click={() => openFolder('appData')}>Delete the App Data</a>.</li>
@@ -37,7 +37,7 @@
       {/if}
     </li>
     <div class="mt-5 text-center">
-      <p>Thank you for using Buzee. We hope to see you again, soon.</p>
+      <p>Thank you for using PromptBee. We hope to see you again, soon.</p>
       <a href="https://buzee.co?ref=app" target="_blank">buzee.co</a>
     </div>
   </div>

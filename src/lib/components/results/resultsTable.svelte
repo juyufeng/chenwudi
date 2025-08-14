@@ -23,7 +23,7 @@
 			<SvelteTable />
 		{:else}
 			<div class="flex flex-col h-full px-4 py-2 mx-auto items-center justify-center max-h-[75vh]">
-				<img id="buzee-logo-img" class="w-25 my-2" src="/Buzee Logo.png" alt="No Results" />
+				<img id="buzee-logo-img" class="w-25 my-2" src="/PromptBee Logo.png" alt="No Results" />
 				<h3 class="text-lg">No Results</h3>
 				<div class="flex flex-col text-light-emphasis text-center small gap-2">
 					<span>Try modifying your query? You can be more specific like –</span>

@@ -73,7 +73,7 @@ pub fn set_default_app_data(conn: &mut SqliteConnection) {
   if existing_app_data.len() == 0 {
     // insert default app_data
     let new_app_data = AppData {
-      app_name: "Buzee".to_string(),
+      app_name: "PromptBee".to_string(),
       app_version: "0.1.0".to_string(),
       app_mode: "window".to_string(),
       app_theme: "light".to_string(),

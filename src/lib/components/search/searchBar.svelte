@@ -218,7 +218,7 @@
 						</Command.List>
 				</Command.Root>
 				<div class="flex justify-center items-center">
-					<img id="buzee-logo-img" class="h-6 w-6" src="/Buzee Logo.png" alt="Buzee Logo" />
+					<img id="buzee-logo-img" class="h-6 w-6" src="/PromptBee Logo.png" alt="PromptBee Logo" />
 				</div>
 			</Dialog.Content>
 		</Dialog.Root>

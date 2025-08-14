@@ -82,7 +82,7 @@
 		{
 			question:
 				"猜猜看：您的电脑上大约有多少个文档？",
-			description: 'Buzee 可以在不到1秒的时间内搜索超过30,000个文档！',
+			description: 'PromptBee 可以在不到1秒的时间内搜索超过30,000个文档！',
 			type: 'single-select',
 			options: ['少于500个', '大约1000个', '至少5000个', '超过10,000个'],
 			answer: ''
@@ -90,7 +90,7 @@
 		{
 			question:
 				'很好。最后一个问题：您认为您的文件中有多少百分比是Office文档（Word、Excel、PowerPoint）和PDF？',
-			description: 'Buzee 可以搜索文档内部的文本，甚至是PDF内部的文本！',
+			description: 'PromptBee 可以搜索文档内部的文本，甚至是PDF内部的文本！',
 			type: 'range',
 			options: [],
 			answer: 0

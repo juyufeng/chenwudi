@@ -109,7 +109,7 @@
 				<td class="py-2" role="button" on:click={() => gotoMagicPage('tips')}>
 					技巧和快捷键
 					<div class="flex items-center small-explanation gap-1">
-						<div>阅读一些提示以充分利用Buzee</div>
+						<div>阅读一些提示以充分利用PromptBee</div>
 					</div>
 				</td>
 			</tr>

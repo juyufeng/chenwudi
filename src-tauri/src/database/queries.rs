@@ -270,7 +270,7 @@ pub const APP_DATA_TABLE_CREATE_STATEMENT : &str = r#"
   CREATE TABLE IF NOT EXISTS "app_data" 
   (
     id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-    app_name TEXT NOT NULL DEFAULT "Buzee",
+    app_name TEXT NOT NULL DEFAULT "PromptBee",
     app_version TEXT NOT NULL DEFAULT "0.1.0",
     app_mode TEXT NOT NULL DEFAULT "window",
     app_theme TEXT NOT NULL DEFAULT "system",

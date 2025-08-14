@@ -1,9 +1,9 @@
 <div align="center">
-<img height=150 src="./static/Buzee Logo.png" />
+<img height=150 src="./static/PromptBee Logo.png" />
 
 <p align="center"><span>Full-text search app for Mac and Windows</span></p>
 
-Download the latest release from the [Buzee website](https://buzee.co/).
+Download the latest release from the [PromptBee website](https://buzee.co/).
 
 ![Static Badge](https://img.shields.io/badge/Svelte%20v4-framework-orange?logo=svelte)
 ![Static Badge](https://img.shields.io/badge/Tauri%20v2-framework-blue?logo=tauri)
@@ -14,15 +14,15 @@ Download the latest release from the [Buzee website](https://buzee.co/).
 
 </div>
 
-> ⚠️ I have _just_ open sourced Buzee. The documentation is lacking. Please open an issue and I'd be happy to help! ⚠️
+> ⚠️ I have _just_ open sourced PromptBee. The documentation is lacking. Please open an issue and I'd be happy to help! ⚠️
 
-> The OCR capabilities in Buzee are built on top of [Textra on Mac](https://github.com/freedmand/textra) and [WinOCR on Windows](https://github.com/gsidhu/winocr_cli). Do check these repos out! I feel the native OCR capabilities of Mac and Windows are really good and should be used more!
+> The OCR capabilities in PromptBee are built on top of [Textra on Mac](https://github.com/freedmand/textra) and [WinOCR on Windows](https://github.com/gsidhu/winocr_cli). Do check these repos out! I feel the native OCR capabilities of Mac and Windows are really good and should be used more!
 
-## What is Buzee?
+## What is PromptBee?
 
-Buzee (pronounced _boozey_) is a eight-year-old labrador retriever who can't play fetch but can love you like no other.
+PromptBee (pronounced _boozey_) is a eight-year-old labrador retriever who can't play fetch but can love you like no other.
 
-Buzee is also a full-text search application for your life. It helps you find your files, effortlessly.
+PromptBee is also a full-text search application for your life. It helps you find your files, effortlessly.
 
 Download v0.2.0 from this [Releases](https://github.com/gsidhu/buzee-releases/releases) page.
 
@@ -77,7 +77,7 @@ Use the Date Range filter or simply mention the date/time period that you are lo
 If you want to use a phrase as a keyword for search and not time, simply wrap it in quotes like this: `invoice "March 2022"`
 
 ## Building from Source
-Buzee works best on Mac. Windows may throw up some issues because I haven't had a change to properly test it. Linux is untested entirely, so you're on your own there.
+PromptBee works best on Mac. Windows may throw up some issues because I haven't had a change to properly test it. Linux is untested entirely, so you're on your own there.
 
 1. Clone the repository.
 2. Install Rust and NodeJS.

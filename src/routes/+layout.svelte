@@ -197,7 +197,7 @@
     </Dialog.Header>
     <p>
       {#if $disableInteraction}
-        请稍等片刻，Buzee 正在更新数据库...
+        请稍等片刻，PromptBee 正在更新数据库...
       {:else}
         全部完成！您现在可以关闭此消息。
       {/if}

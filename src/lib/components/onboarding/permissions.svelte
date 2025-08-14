@@ -39,7 +39,7 @@
       <Waiting />
     </div>
   {:else}
-    <h3>Allow Buzee to Scan Your Computer</h3>
+    <h3>Allow PromptBee to Scan Your Computer</h3>
     <p>We will need your permission to scan your computer.</p>
     <p class="small">The scanned results are stored in a database in your Documents folder. Your data never leaves your computer.</p>
 
@@ -48,7 +48,7 @@
     </div>
 
     <h3>Want to skip the automatic setup?</h3>
-    <p>If you'd like to manually select the files and folders to add to Buzee, you can do that!</p>
+    <p>If you'd like to manually select the files and folders to add to PromptBee, you can do that!</p>
 
     <div class="text-center my-10">
       <Button variant="outline" on:click={() => manualSetup()}>Manual Setup</Button>
