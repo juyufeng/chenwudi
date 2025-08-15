@@ -212,7 +212,7 @@ pub async fn read_text_from_file(file_path: String) -> Result<String, Error> {
     Ok(text) => Ok(text),
     Err(e) => {
       eprintln!("Failed to read file '{}': {}", file_path, e);
-      Err(Error::from(format!("Failed to read file '{}': {}", file_path, e)))
+      Err(Error::new(format!("Failed to read file '{}': {}", file_path, e).as_str()))
     }
   }
 }
