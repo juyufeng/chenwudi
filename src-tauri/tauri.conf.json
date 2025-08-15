@@ -25,7 +25,7 @@
   },
   "bundle": {
     "active": true,
-    "copyright": "© 2024 Gurjot Sidhu",
+    "copyright": "© 2024 btfapi.com",
     "createUpdaterArtifacts": true,
     "targets": "all",
     "icon": [

@@ -3,7 +3,7 @@
 	"version": "0.2.0",
 	"description": "Find your documents, effortlessly",
 	"license": "MIT",
-	"author": "Gurjot Sidhu <gurjot@thatgurjot.com>",
+	"author": "btfapi.com <gurjot@thatgurjot.com>",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
