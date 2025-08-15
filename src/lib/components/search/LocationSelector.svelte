@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Select from "$lib/components/ui/select";
+  import { Root, Trigger, Value, Content, Item } from "$lib/components/ui/select";
 	import { Label } from "$lib/components/ui/label/index.js";
 	import { Badge } from "$lib/components/ui/badge/index.js";
   import { onMount } from 'svelte';
@@ -35,17 +35,17 @@
 
 <div class="flex flex-col w-full">
 	<Label class="mb-2 font-medium">位置</Label>
-	<Select.Root bind:selected={selectedLocationOption} onSelectedChange={(v) => v?.value ? showDocsForLocation(v.value) : showDocsForLocation("any")}>
-		<Select.Trigger class="">
-			<Select.Value placeholder="我的电脑" />
-		</Select.Trigger>
-		<Select.Content>
+	<Root bind:selected={selectedLocationOption} onSelectedChange={(v) => v?.value ? showDocsForLocation(v.value) : showDocsForLocation("any")}>
+		<Trigger class="">
+			<Value placeholder="我的电脑" />
+		</Trigger>
+		<Content>
 			{#each $allowedLocations as category}
-				<Select.Item value={category}>
+				<Item value={category}>
 					<FileCategoryIcon category={category} className="mr-2 h-4 w-4" />
           {category === 'my computer' ? '我的电脑' : category === 'browser history' ? '浏览器历史' : category.slice(0,1).toUpperCase() + category.slice(1)}
-				</Select.Item>
+				</Item>
 			{/each}
-		</Select.Content>
-	</Select.Root>
+		</Content>
+	</Root>
 </div>

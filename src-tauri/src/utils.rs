@@ -207,8 +207,14 @@ pub async fn read_text_from_file(file_path: String) -> Result<String, Error> {
   if file_path == "scratchpad".to_string() {
     file_path = format!("{}/scratchpad.txt", get_app_directory());
   }
-  let text = fs::read_to_string(file_path).unwrap();
-  Ok(text)
+  
+  match fs::read_to_string(&file_path) {
+    Ok(text) => Ok(text),
+    Err(e) => {
+      eprintln!("Failed to read file '{}': {}", file_path, e);
+      Err(Error::from(format!("Failed to read file '{}': {}", file_path, e)))
+    }
+  }
 }
 
 pub async fn read_image_to_base64(file_path: String) -> Result<String, Error> {

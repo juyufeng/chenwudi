@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Select from "$lib/components/ui/select";
+  import { Root, Trigger, Value, Content, Item } from "$lib/components/ui/select";
 	import { Label } from "$lib/components/ui/label/index.js";
   import { onMount } from 'svelte';
 	import {
@@ -36,17 +36,17 @@
 
 <div class="flex flex-col w-full">
 	<Label class="mb-2">文件类型</Label>
-	<Select.Root bind:selected={selectedFiletypeOption} onSelectedChange={(v) => v?.value ? showDocsForFiletype(v.value) : showDocsForFiletype("any")} disabled={$locationShown === "browser history"}>
-		<Select.Trigger class="">
-			<Select.Value placeholder="全部"/>
-		</Select.Trigger>
-		<Select.Content>
-			<Select.Item value="any">
+	<Root bind:selected={selectedFiletypeOption} onSelectedChange={(v) => v?.value ? showDocsForFiletype(v.value) : showDocsForFiletype("any")} disabled={$locationShown === "browser history"}>
+		<Trigger class="">
+			<Value placeholder="全部"/>
+		</Trigger>
+		<Content>
+			<Item value="any">
 				<FileCategoryIcon category="any" className="mr-2 h-4 w-4" />
 				全部
-			</Select.Item>
+			</Item>
 			{#each $allowedExtensions.categories as category}
-				<Select.Item value="{category}">
+				<Item value="{category}">
 					<FileCategoryIcon category={category} className="mr-2 h-4 w-4" />
 					{#if category === "audio"}
 						音频
@@ -63,8 +63,8 @@
 					{:else}
 						{category.slice(0,1).toUpperCase() + category.slice(1)}
 					{/if}
-				</Select.Item>
+				</Item>
 			{/each}
-		</Select.Content>
-	</Select.Root>
+		</Content>
+	</Root>
 </div>

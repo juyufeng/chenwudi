@@ -6,8 +6,8 @@
 	import Game from './game.svelte';
   let showBreathing = false;
   let showGame = false;
-  let reduceTimer: NodeJS.Timeout;
-  let increaseTimer: NodeJS.Timeout;
+  let reduceTimer: ReturnType<typeof setTimeout>;
+	let increaseTimer: ReturnType<typeof setTimeout>;
   
   function changeOpacity(element: HTMLElement, mode: 'increase' | 'reduce') {
     //get the style value with getComputedStyle, which is an accurate representation of 

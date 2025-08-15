@@ -30,6 +30,18 @@
 	let manualSetupMode: boolean;
 	let clearIndexDialogOpen = false;
 
+	// AI模型供应商配置
+	let selectedAIProvider: string = 'siliconflow';
+	let siliconflowToken: string = '';
+	let bytedanceToken: string = '';
+	let aiProviderDialogOpen = false;
+	let tokenManagementDialogOpen = false;
+
+	const aiProviders = [
+		{ value: 'siliconflow', label: '硅基流动 (SiliconFlow)' },
+		{ value: 'bytedance', label: '拜特火种 (ByteDance)' }
+	];
+
 	function setKeydownHandlerOnGlobalShortuctInput(event: KeyboardEvent) {
 		console.log("~>>! pressed:", event.key);
 		event.preventDefault(); // Prevent the default action of the keypress
@@ -62,6 +74,52 @@
 		invoke("set_user_preference", {key: "show_search_suggestions", value: showSearchSuggestions}).then(() => {
 			console.log("Set show search suggestions flag to: " + showSearchSuggestions);
 		});
+
+		// 初始化AI供应商配置（如果不存在）
+		if (!$userPreferences.ai_provider) {
+			invoke("set_user_preference", {key: "ai_provider", value: "siliconflow"});
+		}
+	}
+
+	function setAIProvider(provider: string) {
+		selectedAIProvider = provider;
+		trackEvent('click:setAIProvider', { provider });
+		$statusMessage = `AI供应商已切换到${aiProviders.find(p => p.value === provider)?.label}！`;
+		setTimeout(() => {$statusMessage = "";}, 3000);
+		invoke("set_user_preference", {key: "ai_provider", value: provider}).then(() => {
+			console.log("Set AI provider to: " + provider);
+		});
+	}
+
+	function saveSiliconflowToken() {
+		trackEvent('click:saveSiliconflowToken');
+		$statusMessage = `硅基流动Token已保存！`;
+		setTimeout(() => {$statusMessage = "";}, 3000);
+		invoke("set_user_preference", {key: "siliconflow_token", value: siliconflowToken}).then(() => {
+			console.log("Saved SiliconFlow token");
+		});
+		tokenManagementDialogOpen = false;
+	}
+
+	function saveBytedanceToken() {
+		trackEvent('click:saveBytedanceToken');
+		$statusMessage = `拜特火种Token已保存！`;
+		setTimeout(() => {$statusMessage = "";}, 3000);
+		invoke("set_user_preference", {key: "bytedance_token", value: bytedanceToken}).then(() => {
+			console.log("Saved ByteDance token");
+		});
+		tokenManagementDialogOpen = false;
+	}
+
+	function clearTokens() {
+		siliconflowToken = '';
+		bytedanceToken = '';
+		trackEvent('click:clearTokens');
+		$statusMessage = `所有Token已清除！`;
+		setTimeout(() => {$statusMessage = "";}, 3000);
+		invoke("set_user_preference", {key: "siliconflow_token", value: ""});
+		invoke("set_user_preference", {key: "bytedance_token", value: ""});
+		tokenManagementDialogOpen = false;
 	}
 
 	function toggleLaunchAtStartup() {
@@ -271,6 +329,11 @@
 			launchAtStartup = $userPreferences.launch_at_startup;
 			globalShortcutEnabled = $userPreferences.global_shortcut_enabled;
 			globalShortcut = $userPreferences.global_shortcut;
+			
+			// 加载AI供应商配置
+			selectedAIProvider = $userPreferences.ai_provider || 'siliconflow';
+			siliconflowToken = $userPreferences.siliconflow_token || '';
+			bytedanceToken = $userPreferences.bytedance_token || '';
 			console.log(globalShortcut);
 			globalShortcut = globalShortcut.replace("Key", "");
 			globalShortcut = globalShortcut.replace("Digit", "");
@@ -396,40 +459,40 @@
 									<div class="flex gap-1 justify-center items-center">
 										<div class="col-4 flex items-center">
 											<Select.Root bind:selected={globalShortcutModifiers[0]}>
-												<Select.Trigger class="md:w-[150px]">
-													<Select.Value placeholder={globalShortcutModifiers[0]} />
-												</Select.Trigger>
-												<Select.Content>
-													{#if $isMac}
-														<Select.Item value="Super">Command (⌘)</Select.Item>
-														<Select.Item value="Alt">Option (⌥)</Select.Item>
-														<Select.Item value="Control">Control (^)</Select.Item>
-													{:else}
-														<Select.Item value="Control">Control</Select.Item>
-														<Select.Item value="Alt">Alt</Select.Item>
-													{/if}
-													<Select.Item value="Shift">Shift</Select.Item>
-												</Select.Content>
-											</Select.Root>
+			<Select.Trigger class="md:w-[150px]">
+				<Select.Value placeholder={globalShortcutModifiers[0]} />
+			</Select.Trigger>
+			<Select.Content>
+												{#if $isMac}
+									<Select.Item value="Super">Command (⌘)</Select.Item>
+	<Select.Item value="Alt">Option (⌥)</Select.Item>
+	<Select.Item value="Control">Control (^)</Select.Item>
+	{:else}
+	<Select.Item value="Control">Control</Select.Item>
+	<Select.Item value="Alt">Alt</Select.Item>
+	{/if}
+	<Select.Item value="Shift">Shift</Select.Item>
+							</Select.Content>
+		</Select.Root>
 										</div>
 										<div class="col-4 flex items-center">
 											<Select.Root bind:selected={globalShortcutModifiers[1]}>
-												<Select.Trigger class="md:w-[150px]">
-													<Select.Value placeholder={globalShortcutModifiers[1]} />
-												</Select.Trigger>
-												<Select.Content>
-													{#if $isMac}
-														<Select.Item value="Super">Command (⌘)</Select.Item>
-														<Select.Item value="Alt">Option (⌥)</Select.Item>
-														<Select.Item value="Control">Control (^)</Select.Item>
-													{:else}
-														<Select.Item value="Control">Control</Select.Item>
-														<Select.Item value="Alt">Alt</Select.Item>
-													{/if}
-													<Select.Item value="Shift">Shift</Select.Item>
-													<Select.Item value="">&nbsp;</Select.Item>
-												</Select.Content>
-											</Select.Root>
+			<Select.Trigger class="md:w-[150px]">
+				<Select.Value placeholder={globalShortcutModifiers[1]} />
+			</Select.Trigger>
+			<Select.Content>
+												{#if $isMac}
+										<Select.Item value="Super">Command (⌘)</Select.Item>
+	<Select.Item value="Alt">Option (⌥)</Select.Item>
+	<Select.Item value="Control">Control (^)</Select.Item>
+	{:else}
+	<Select.Item value="Control">Control</Select.Item>
+	<Select.Item value="Alt">Alt</Select.Item>
+	{/if}
+	<Select.Item value="Shift">Shift</Select.Item>
+	<Select.Item value="">&nbsp;</Select.Item>
+							</Select.Content>
+		</Select.Root>
 										</div>
 										<div class="col-4">
 											<Input
@@ -467,6 +530,142 @@
 			</td>
 			<td>
 				<PopoverIcon title="更改将在应用重启后生效" />
+			</td>
+		</tr>
+
+		<tr class="h-10">
+			<td colspan="3"><Separator /></td>
+		</tr>
+
+		<tr class="h-10">
+			<td colspan="3" class="text-center text-muted-foreground font-mono"><small>AI模型配置</small></td>
+		</tr>
+
+		<!-- AI供应商选择 -->
+		<tr class="hover:text-violet-500">
+			<td class="text-center px-2">
+				<Dialog.Root bind:open={aiProviderDialogOpen}>
+					<Dialog.Trigger class="flex justify-center items-center w-full">
+						<i class="bi bi-cpu" />
+					</Dialog.Trigger>
+					<Dialog.Content>
+						<Dialog.Header>
+							<Dialog.Title>选择AI模型供应商</Dialog.Title>
+							<Dialog.Description>选择您偏好的AI模型供应商</Dialog.Description>
+						</Dialog.Header>
+						<div class="space-y-4">
+							{#each aiProviders as provider}
+								<div class="flex items-center space-x-2">
+									<input
+										type="radio"
+										id={provider.value}
+										name="aiProvider"
+										value={provider.value}
+										bind:group={selectedAIProvider}
+										on:change={() => setAIProvider(provider.value)}
+										class="w-4 h-4 text-violet-600 bg-gray-100 border-gray-300 focus:ring-violet-500"
+									/>
+									<label for={provider.value} class="text-sm font-medium text-gray-900">
+										{provider.label}
+									</label>
+								</div>
+							{/each}
+						</div>
+						<Dialog.Footer>
+							<Dialog.Close asChild let:builder>
+								<Button variant="secondary" aria-label="Close" builders={[builder]}>关闭</Button>
+							</Dialog.Close>
+						</Dialog.Footer>
+					</Dialog.Content>
+				</Dialog.Root>
+			</td>
+			<td class="py-2" role="button" on:click={() => {aiProviderDialogOpen = true;}}>
+				AI模型供应商
+				<div class="flex items-center small-explanation gap-1">
+					当前选择：{aiProviders.find(p => p.value === selectedAIProvider)?.label}
+				</div>
+			</td>
+			<td>
+				<PopoverIcon title="选择您偏好的AI模型供应商，用于提示词生成和优化" />
+			</td>
+		</tr>
+
+		<!-- Token管理 -->
+		<tr class="hover:text-violet-500">
+			<td class="text-center px-2">
+				<Dialog.Root bind:open={tokenManagementDialogOpen}>
+					<Dialog.Trigger class="flex justify-center items-center w-full">
+						<i class="bi bi-key" />
+					</Dialog.Trigger>
+					<Dialog.Content class="max-w-md">
+						<Dialog.Header>
+							<Dialog.Title>Token管理</Dialog.Title>
+							<Dialog.Description>管理您的AI供应商API Token</Dialog.Description>
+						</Dialog.Header>
+						<div class="space-y-4">
+							<!-- 硅基流动Token -->
+							<div>
+								<label for="siliconflow-token" class="block text-sm font-medium text-gray-700 mb-1">
+									硅基流动 Token
+								</label>
+								<Input
+									id="siliconflow-token"
+									type="password"
+									placeholder="输入硅基流动API Token"
+									bind:value={siliconflowToken}
+									class="w-full"
+								/>
+								<Button
+									size="sm"
+									class="mt-2"
+									on:click={saveSiliconflowToken}
+									disabled={!siliconflowToken.trim()}
+								>
+									保存硅基流动Token
+								</Button>
+							</div>
+
+							<!-- 拜特火种Token -->
+							<div>
+								<label for="bytedance-token" class="block text-sm font-medium text-gray-700 mb-1">
+									拜特火种 Token
+								</label>
+								<Input
+									id="bytedance-token"
+									type="password"
+									placeholder="输入拜特火种API Token"
+									bind:value={bytedanceToken}
+									class="w-full"
+								/>
+								<Button
+									size="sm"
+									class="mt-2"
+									on:click={saveBytedanceToken}
+									disabled={!bytedanceToken.trim()}
+								>
+									保存拜特火种Token
+								</Button>
+							</div>
+						</div>
+						<Dialog.Footer class="flex justify-between">
+							<Button variant="destructive" size="sm" on:click={clearTokens}>
+								清除所有Token
+							</Button>
+							<Dialog.Close asChild let:builder>
+								<Button variant="secondary" aria-label="Close" builders={[builder]}>关闭</Button>
+							</Dialog.Close>
+						</Dialog.Footer>
+					</Dialog.Content>
+				</Dialog.Root>
+			</td>
+			<td class="py-2" role="button" on:click={() => {tokenManagementDialogOpen = true;}}>
+				Token管理
+				<div class="flex items-center small-explanation gap-1">
+					管理AI供应商的API Token
+				</div>
+			</td>
+			<td>
+				<PopoverIcon title="安全地管理您的AI供应商API Token，用于提示词生成功能" />
 			</td>
 		</tr>
 

@@ -12,7 +12,11 @@
 		Wind,
 		Settings,
 		ExternalLink,
-		BusFront
+		BusFront,
+		Square,
+		Heart,
+		FileText,
+		Plus
 	} from 'lucide-svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import Separator from '$lib/components/ui/separator/separator.svelte';
@@ -34,16 +38,47 @@
 			<span class="sr-only">Settings</span>
 		</Button> -->
 	</div>
+	<!-- 第一块：核心业务块 -->
 	<div class="flex-1">
 		<nav class="grid items-start px-2 text-sm font-normal lg:px-4">
-			<!-- <Label class="px-3 py-2 text-muted-foreground font-semibold">Locations</Label> -->
+			<!-- 仪表板隐藏，默认显示提示词广场 -->
 			<a
-				href="/"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
+				href="/prompts/square"
+				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/prompts/square' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
 			>
-				<House class="h-4 w-4" />
-				仪表板
+				<Square class="h-4 w-4" />
+				提示词广场
 			</a>
+			<a
+				href="/prompts/favorites"
+				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/prompts/favorites' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
+			>
+				<Heart class="h-4 w-4" />
+				提示词收藏
+			</a>
+			<a
+				href="/prompts/new-template"
+				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/prompts/new-template' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
+			>
+				<FileText class="h-4 w-4" />
+				新建提示词模板
+			</a>
+			<a
+				href="/prompts/new-example"
+				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/prompts/new-example' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
+			>
+				<Plus class="h-4 w-4" />
+				新建提示词范例
+			</a>
+		</nav>
+	</div>
+
+	<Separator />
+
+	<!-- 第二块：非核心业务块 -->
+	<div class="flex-1">
+		<nav class="grid items-start px-2 text-sm font-normal lg:px-4">
+			<!-- 深呼吸、提取文本、便签本、截止日期都隐藏，只保留搜索 -->
 			<a
 				href="/search"
 				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/search' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
@@ -51,64 +86,12 @@
 				<Search class="h-4 w-4" />
 				搜索
 			</a>
-			<a
-				href="/settings"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/settings' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<Settings class="h-4 w-4" />
-				设置
-			</a>
-			<!-- <a
-				href="##"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:cursor-not-allowed ${$pagePath === '/pinboard' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<Pin class="h-4 w-4" />
-				Pinned Items
-			</a> -->
 		</nav>
 	</div>
 
 	<Separator />
 
-	<div class="flex-1">
-		<nav class="grid items-start px-2 text-sm font-normal lg:px-4">
-			<a
-				href="/magic/deep-breathing"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/magic/deep-breathing' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<Wind class="h-4 w-4" />
-				深呼吸
-			</a>
-			<a
-				href="/magic/extract-text"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/magic/extract-text' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<ScanText class="h-4 w-4" />
-				提取文本
-			</a>
-			<a
-				href="/magic/scratchpad"
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/magic/scratchpad' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<NotepadText class="h-4 w-4" />
-				便签本
-			</a>
-			<a
-				href="##"
-				on:click={() => openInBrowser('deadline')}
-				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/magic/deadline' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-			>
-				<Trophy class="h-4 w-4" />
-				<span>
-					截止日期
-					<ExternalLink class="h-3 w-3 inline-block" />
-				</span>
-			</a>
-		</nav>
-	</div>
-
-	<Separator />
-
+	<!-- 第三块：辅助功能块 -->
 	<div class="flex-1">
 		<nav class="grid items-start px-2 text-sm font-normal lg:px-4">
 			<a
@@ -125,23 +108,22 @@
 				<Lightbulb class="h-4 w-4" />
 				技巧与快捷键
 			</a>
-			{#if $userPreferences.roadmap_survey_answered === false}
-				<a
-					href={"/gandalf?device" + (isMac ? "=mac" : "windows")}
-					class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all ${$pagePath === '/gandalf' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
-				>
-					<BusFront class="h-4 w-4" />
-					<span>路线图调查</span>
-				</a>
-			{/if}
+			<a
+				href="/settings"
+				class={`flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary ${$pagePath === '/settings' ? 'bg-[var(--very-light-purple)] text-primary' : 'text-muted-foreground'}`}
+			>
+				<Settings class="h-4 w-4" />
+				设置
+			</a>
+			<!-- 路线图调查隐藏 -->
 		</nav>
 	</div>
 
 	<Separator />
   
 	<div class="mt-auto flex flex-col p-4 text-center space-y-1">
-    <p class="text-sm" id="app-version">PromptBee v0.2.0</p>
-    <Button id="bmac-btn" class="animate__headShake" variant="outlinePurple" on:click={() => openInBrowser('bmac')}>
+    <p class="text-sm" id="app-version">PromptBee v1.2.0</p>
+    <Button id="bmac-btn" class="animate__headShake" variant="outlinePurple" on:click={() => openInBrowser('https://www.baidu.com')}>
       <Coffee id="bmac-btn-coffee-icon" class="mr-2 h-4 w-4" />
       请我喝咖啡
     </Button>

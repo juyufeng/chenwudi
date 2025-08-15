@@ -20,7 +20,7 @@
 		// TODO: Replace this with pinned documents later
 		$filetypeShown = "any";
 		$documentsShown = await getDocumentsFromDB(0, $resultsPerPage);
-		$base64Images = {};
+		$base64Images = [];
 		console.log("page:", $userPreferences);
 		// get user preferences here because this somehow loads before layout finishes its onMount
 		$userPreferences = await invoke("get_user_preferences_state");

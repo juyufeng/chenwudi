@@ -1,4 +1,5 @@
 import { writable } from 'svelte/store'
+import type { UserPreferences, DocumentSearchResult, FileTypesDropdown, ParsedDatesUNIX, IgnoreListType, Base64ImageObject } from './types'
 
 // 1. Get the value out of storage on load.
 // let storedSearchQuery = localStorage.searchQuery;
@@ -62,7 +63,7 @@ let storedIgnoredPaths: IgnoreListType[] = [];
 let storedBase64Images: Base64ImageObject[] = [];
 
 // 2. Set the stored value or a sane default.
-export const userPreferences = writable({
+export const userPreferences = writable<UserPreferences>({
   "automatic_background_sync": true,
   "detailed_scan": true,
   "first_launch_done": true,
@@ -75,6 +76,9 @@ export const userPreferences = writable({
   "roadmap_survey_answered": false,
   "parse_pdfs": false,
   "manual_setup": false,
+  "ai_provider": "siliconflow",
+  "siliconflow_token": "",
+  "bytedance_token": "",
 })
 export const pagePath = writable("")
 export const isMac = writable(false)
