@@ -177,9 +177,9 @@
 				{#if showFilters}
 					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-muted/50 rounded-lg">
 						<!-- 主题过滤 -->
-						<div class="space-y-2">
-							<label class="text-sm font-medium">主题</label>
-							<div class="space-y-1">
+					<div class="space-y-2">
+						<div class="text-sm font-medium">主题</div>
+						<div class="space-y-1">
 								{#each availableThemes as theme}
 									<div class="flex items-center space-x-2">
 										<Checkbox 
@@ -200,9 +200,9 @@
 						</div>
 
 						<!-- 媒介过滤 -->
-						<div class="space-y-2">
-							<label class="text-sm font-medium">媒介</label>
-							<div class="space-y-1">
+					<div class="space-y-2">
+						<div class="text-sm font-medium">媒介</div>
+						<div class="space-y-1">
 								{#each availableMediums as medium}
 									<div class="flex items-center space-x-2">
 										<Checkbox 
@@ -223,9 +223,9 @@
 						</div>
 
 						<!-- 标签过滤 -->
-						<div class="space-y-2">
-							<label class="text-sm font-medium">标签</label>
-							<div class="space-y-1">
+					<div class="space-y-2">
+						<div class="text-sm font-medium">标签</div>
+						<div class="space-y-1">
 								{#each availableTags as tag}
 									<div class="flex items-center space-x-2">
 										<Checkbox 
@@ -246,9 +246,9 @@
 						</div>
 
 						<!-- 快捷过滤 -->
-						<div class="space-y-2">
-							<label class="text-sm font-medium">快捷过滤</label>
-							<div class="space-y-1">
+					<div class="space-y-2">
+						<div class="text-sm font-medium">快捷过滤</div>
+						<div class="space-y-1">
 								<div class="flex items-center space-x-2">
 									<Checkbox 
 										id="favorites-only" 
@@ -369,18 +369,18 @@
 				<!-- 元信息 -->
 				<div class="grid grid-cols-2 gap-4">
 					<div>
-						<label class="text-sm font-medium text-muted-foreground">主题</label>
+						<div class="text-sm font-medium text-muted-foreground">主题</div>
 						<p class="mt-1">{selectedPrompt.theme}</p>
 					</div>
 					<div>
-						<label class="text-sm font-medium text-muted-foreground">媒介</label>
+						<div class="text-sm font-medium text-muted-foreground">媒介</div>
 						<p class="mt-1">{selectedPrompt.medium}</p>
 					</div>
 				</div>
 
 				<!-- 标签 -->
 				<div>
-					<label class="text-sm font-medium text-muted-foreground">标签</label>
+					<div class="text-sm font-medium text-muted-foreground">标签</div>
 					<div class="flex flex-wrap gap-2 mt-1">
 						{#each selectedPrompt.tags as tag}
 							<Badge variant="outline">{tag}</Badge>
@@ -391,7 +391,7 @@
 				<!-- 内容 -->
 				<div>
 					<div class="flex items-center justify-between mb-2">
-						<label class="text-sm font-medium text-muted-foreground">提示词内容</label>
+						<div class="text-sm font-medium text-muted-foreground">提示词内容</div>
 						<Button variant="outline" size="sm" class="gap-2" on:click={() => selectedPrompt && copyContent(selectedPrompt.content)}>
 							<Copy class="h-3 w-3" />
 							复制
@@ -405,11 +405,11 @@
 				<!-- 时间信息 -->
 				<div class="grid grid-cols-2 gap-4 text-sm text-muted-foreground">
 					<div>
-						<label class="font-medium">创建时间</label>
+						<div class="font-medium">创建时间</div>
 						<p>{selectedPrompt.createdAt}</p>
 					</div>
 					<div>
-						<label class="font-medium">更新时间</label>
+						<div class="font-medium">更新时间</div>
 						<p>{selectedPrompt.updatedAt}</p>
 					</div>
 				</div>
